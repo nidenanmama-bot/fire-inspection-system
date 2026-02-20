@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>消防检查智能判定系统V1.0</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e63946',
+                        secondary: '#1d3557',
+                        accent: '#457b9d',
+                        light: '#f1faee',
+                        dark: '#1d3557'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .form-input {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all;
+            }
+            .btn-primary {
+                @apply bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white px-6 py-2 rounded-lg hover:bg-secondary/90 transition-all focus:outline-none focus:ring-2 focus:ring-secondary/50;
+            }
+            .card {
+                @apply bg-white rounded-lg shadow-md p-6 transition-all hover:shadow-lg;
+            }
+            .section-title {
+                @apply text-xl font-bold text-secondary mb-4 flex items-center gap-2;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa fa-fire text-2xl"></i>
+                <h1 class="text-xl font-bold">消防检查智能判定系统V1.0</h1>
+            </div>
+            <div class="flex items-center gap-4">
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 左侧：检查表单 -->
+            <div class="lg:col-span-2">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fa fa-list-alt"></i>
+                        检查信息填写
+                    </h2>
+                    
+                    <!-- 场所基本信息 -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-secondary mb-3">场所基本信息</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">场所名称</label>
+                                <input type="text" id="placeName" class="form-input" placeholder="请输入场所名称">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">场所地址</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-2">
+                                    <select id="province" class="form-input">
+                                        <option value="">请选择省份</option>
+                                        <option value="beijing">北京市</option>
+                                        <option value="tianjin">天津市</option>
+                                        <option value="hebei">河北省</option>
+                                        <option value="shanxi">山西省</option>
+                                        <option value="shanghai">上海市</option>
+                                        <option value="guangdong">广东省</option>
+                                        <option value="jiangsu">江苏省</option>
+                                        <option value="zhejiang">浙江省</option>
+                                        <option value="anhui">安徽省</option>
+                                        <option value="fujian">福建省</option>
+                                        <option value="jiangxi">江西省</option>
+                                        <option value="shandong">山东省</option>
+                                        <option value="henan">河南省</option>
+                                        <option value="hubei">湖北省</option>
+                                        <option value="hunan">湖南省</option>
+                                        <option value="guangxi">广西壮族自治区</option>
+                                        <option value="hainan">海南省</option>
+                                        <option value="chongqing">重庆市</option>
+                                        <option value="sichuan">四川省</option>
+                                        <option value="guizhou">贵州省</option>
+                                        <option value="yunnan">云南省</option>
+                                        <option value="tibet">西藏自治区</option>
+                                        <option value="shaanxi">陕西省</option>
+                                        <option value="gansu">甘肃省</option>
+                                        <option value="qinghai">青海省</option>
+                                        <option value="ningxia">宁夏回族自治区</option>
+                                        <option value="xinjiang">新疆维吾尔自治区</option>
+                                        <option value="inner_mongolia">内蒙古自治区</option>
+                                        <option value="heilongjiang">黑龙江省</option>
+                                        <option value="jilin">吉林省</option>
+                                        <option value="liaoning">辽宁省</option>
+                                        <option value="hong_kong">香港特别行政区</option>
+                                        <option value="macau">澳门特别行政区</option>
+                                        <option value="taiwan">台湾省</option>
+                                    </select>
+                                    <select id="city" class="form-input">
+                                        <option value="">请选择城市</option>
+                                    </select>
+                                    <select id="district" class="form-input">
+                                        <option value="">请选择区县</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="detailAddress" class="form-input" placeholder="请输入详细地址（街道、门牌号等）">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">场所类型</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <select id="placeTypeMain" class="form-input">
+                                        <option value="">请选择大项</option>
+                                        <option value="public">公众聚集场所</option>
+                                        <option value="commercial">商业场所</option>
+                                        <option value="residential">居住场所</option>
+                                        <option value="industrial">工业场所</option>
+                                        <option value="institutional">机关事业单位</option>
+                                        <option value="transportation">交通运输场所</option>
+                                        <option value="other">其他场所</option>
+                                    </select>
+                                    <select id="placeTypeSub" class="form-input">
+                                        <option value="">请先选择大项</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="fireHazardSection" class="md:col-span-2 hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">火灾危险性分类</label>
+                                <select id="fireHazardClass" class="form-input">
+                                    <option value="">请选择火灾危险性</option>
+                                    <option value="jia">甲类</option>
+                                    <option value="yi">乙类</option>
+                                    <option value="bing">丙类</option>
+                                    <option value="ding">丁类</option>
+                                    <option value="wu">戊类</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">检查日期</label>
+                                <input type="date" id="checkDate" class="form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">检查人员</label>
+                                <input type="text" id="inspector" class="form-input" placeholder="请输入检查人员姓名">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">建筑面积（平方米）</label>
+                                <input type="number" id="buildingArea" class="form-input" placeholder="请输入建筑面积">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">建筑高度（米）</label>
+                                <input type="number" id="buildingHeight" class="form-input" placeholder="请输入建筑高度">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">建筑年份</label>
+                                <input type="number" id="buildingYear" class="form-input" placeholder="请输入建筑年份">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">耐火等级</label>
+                                <select id="fireResistanceRating" class="form-input">
+                                    <option value="">请选择耐火等级</option>
+                                    <option value="one">一级</option>
+                                    <option value="two">二级</option>
+                                    <option value="three">三级</option>
+                                    <option value="four">四级</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">建筑层数</label>
+                                <input type="number" id="buildingFloors" class="form-input" placeholder="请输入建筑层数">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 检查发现内容 -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-secondary mb-3">检查发现内容</h3>
+                        <div class="space-y-4">
+                            <!-- 消防设施设备 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">消防设施设备</label>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="facility1" class="w-4 h-4 text-primary">
+                                        <label for="facility1">灭火器过期或压力不足</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="facility2" class="w-4 h-4 text-primary">
+                                        <label for="facility2">自动喷水灭火系统故障</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="facility3" class="w-4 h-4 text-primary">
+                                        <label for="facility3">火灾自动报警系统故障</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="facility4" class="w-4 h-4 text-primary">
+                                        <label for="facility4">应急照明和疏散指示标志缺失或故障</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="facility5" class="w-4 h-4 text-primary">
+                                        <label for="facility5">防烟排烟系统故障</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 安全通道 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">安全通道</label>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="exit1" class="w-4 h-4 text-primary">
+                                        <label for="exit1">安全出口堵塞</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="exit2" class="w-4 h-4 text-primary">
+                                        <label for="exit2">疏散通道不畅</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="exit3" class="w-4 h-4 text-primary">
+                                        <label for="exit3">安全出口标识不清晰</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 消防管理 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">消防管理</label>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="management1" class="w-4 h-4 text-primary">
+                                        <label for="management1">未落实消防安全主体责任</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="management2" class="w-4 h-4 text-primary">
+                                        <label for="management2">消防控制室无人值班或值班人员未持证上岗</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="management3" class="w-4 h-4 text-primary">
+                                        <label for="management3">未制定灭火和应急疏散预案</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="management4" class="w-4 h-4 text-primary">
+                                        <label for="management4">未定期组织消防安全培训和演练</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 其他问题 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">其他问题</label>
+                                <textarea id="otherIssues" class="form-input" rows="3" placeholder="请输入其他检查发现的问题"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="flex justify-center mt-8">
+                        <button id="submitBtn" class="btn-primary flex items-center gap-2">
+                            <i class="fa fa-check-circle"></i>
+                            提交检查结果
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：AI判断结果 -->
+            <div class="lg:col-span-1">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fa fa-robot"></i>
+                        AI智能判断
+                    </h2>
+                    
+                    <!-- 结果展示区 -->
+                    <div id="resultSection" class="hidden space-y-6">
+                        <!-- 判定结果 -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-secondary mb-2">判定结果</h3>
+                            <div id="judgmentResult" class="p-4 rounded-lg text-center text-xl font-bold"></div>
+                        </div>
+
+                        <!-- 法律依据 -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-secondary mb-2">法律依据</h3>
+                            <div id="legalBasis" class="space-y-2"></div>
+                        </div>
+
+                        <!-- 相关规范和国家标准 -->
+                        <div id="standardsSection" class="hidden">
+                            <h3 class="text-lg font-semibold text-secondary mb-2">相关规范和国家标准</h3>
+                            <div id="standardsAndCodes" class="space-y-2"></div>
+                        </div>
+
+                        <!-- 处理意见 -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-secondary mb-2">处理意见</h3>
+                            <div id="handlingSuggestion" class="p-4 bg-gray-50 rounded-lg"></div>
+                        </div>
+
+                        <!-- 处罚金额依据 -->
+                        <div id="penaltyBasisSection" class="hidden">
+                            <h3 class="text-lg font-semibold text-secondary mb-2">处罚金额依据</h3>
+                            <div id="penaltyAmountBasis" class="p-4 bg-gray-50 rounded-lg"></div>
+                        </div>
+
+                        <!-- 详细处罚金额 -->
+                        <div id="detailedPenaltySection" class="hidden">
+                            <h3 class="text-lg font-semibold text-secondary mb-2">详细处罚金额</h3>
+                            <div id="detailedPenalty" class="space-y-2"></div>
+                        </div>
+                        
+                        <!-- 生成报告按钮 -->
+                        <div class="pt-4 border-t">
+                            <button id="generateReportBtn" class="btn-secondary w-full flex items-center justify-center gap-2">
+                                <i class="fa fa-file-word-o"></i>
+                                生成检查报告（Word）
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 初始状态提示 -->
+                    <div id="initialState" class="py-12 text-center">
+                        <div class="mb-4 text-gray-400">
+                            <i class="fa fa-info-circle text-4xl"></i>
+                        </div>
+                        <p class="text-gray-600">请在左侧填写检查信息并提交</p>
+                        <p class="text-sm text-gray-500 mt-2">系统将根据您的输入进行AI智能判断</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 法律规范详情弹窗 -->
+    <div id="lawModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 id="modalTitle" class="text-lg font-bold text-secondary"></h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div id="modalContent"></div>
+            </div>
+            <div class="p-4 border-t flex justify-end">
+                <button id="closeModalBtn" class="btn-secondary">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary text-white py-4 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">消防检查智能判定系统V1.0</p>
+            <p class="text-xs mt-1 opacity-75">作者：邱善飞</p>
+        </div>
+    </footer>
+
+    <!-- 数据文件 -->
+    <script src="data.js"></script>
+    <!-- 地址数据 -->
+    <script src="addressData.js"></script>
+    <!-- 主脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>

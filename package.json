@@ -1,0 +1,24 @@
+{
+  "name": "fire-inspection-system",
+  "version": "1.0.0",
+  "description": "消防检查智能判定系统V1.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "docx": "^9.5.3",
+    "express": "^4.18.2",
+    "file-saver": "^2.0.5"
+  },
+  "keywords": [
+    "fire",
+    "inspection",
+    "ai"
+  ],
+  "author": "邱善飞",
+  "license": "ISC"
+}
